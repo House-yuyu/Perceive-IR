@@ -5,6 +5,8 @@
 [![Paper](https://img.shields.io/badge/Paper-arXiv-red)](https://arxiv.org/abs/2408.15994)
 [![IEEE TIP](https://img.shields.io/badge/Publication-IEEE%20TIP-blue)](https://doi.org/10.1109/TIP.2025.3566300)
 [![Project Page](https://img.shields.io/badge/Project-Page-green)](https://house-yuyu.github.io/Perceive-IR/)
+[![Weights](https://img.shields.io/badge/Weights-Hugging%20Face-yellow)](https://huggingface.co/Zhangx1222/Perceive-IR/tree/main)
+[![Weights](https://img.shields.io/badge/Weights-Google%20Drive-blue)](https://drive.google.com/drive/folders/1ZYbkJTtUFu3NBg68iDUez-0DNRhIfcKN)
 [![Weights](https://img.shields.io/badge/Weights-Baidu%20Netdisk-blue)](https://pan.baidu.com/s/1r04w7uSwXZ6V8bE1X9BbMQ?pwd=k4uc)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-yellow.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4.1-orange.svg)](https://pytorch.org/)
@@ -91,13 +93,16 @@ Denoising uses Gaussian noise with standard deviations of 15, 25, and 50. The de
 
 ## Pretrained Weights
 
-Download the weights from **Baidu Netdisk**:
+Download either restoration checkpoint from **[Hugging Face](https://huggingface.co/Zhangx1222/Perceive-IR/tree/main)** or **[Google Drive](https://drive.google.com/drive/folders/1ZYbkJTtUFu3NBg68iDUez-0DNRhIfcKN)**. Use the local filename shown below so the evaluation script can find it.
 
-- **Shared folder:** Perceive-IR
-- **Download:** [Baidu Netdisk](https://pan.baidu.com/s/1r04w7uSwXZ6V8bE1X9BbMQ?pwd=k4uc)
-- **Extraction code:** `k4uc`
+| Checkpoint | Hugging Face | Google Drive | Save as (from the repository root) |
+| --- | --- | --- | --- |
+| Three-task | [AIO-3D.pth](https://huggingface.co/Zhangx1222/Perceive-IR/resolve/main/AIO-3D.pth?download=true) | [AIO-3D.pth](https://drive.google.com/file/d/1bG_wqt8_7_tp2IOKUGoiXwFWjTXq9eA9/view) | `src/weight/perceiveIR_3task.pth` |
+| Five-task | [AIO-5D.pth](https://huggingface.co/Zhangx1222/Perceive-IR/resolve/main/AIO-5D.pth?download=true) | [AIO-5D.pth](https://drive.google.com/file/d/1D-iFV8zGX-J4ED2T8aCpcViVdQC9DKnY/view) | `src/weight/perceiveIR_5task.pth` |
 
-Place the downloaded files in **`weight/`**. The expected layout is:
+The original [Baidu Netdisk share](https://pan.baidu.com/s/1r04w7uSwXZ6V8bE1X9BbMQ?pwd=k4uc) is still available (extraction code: `k4uc`). The Hugging Face and Google Drive mirrors contain only the two restoration checkpoints.
+
+The expected layout under `src/` is:
 
 ```text
 weight/
@@ -113,7 +118,7 @@ weight/
 └── proxies/                    # Training proxy checkpoints and task embeddings
 ```
 
-**Evaluation requires only the selected restoration checkpoint and DINOv2.** The CLIP, VGG16, first-stage, and proxy assets are used for training. The full filenames, upstream download sources, and optional assets are listed in [weight/README.md](weight/README.md). Check the files required for your workflow after downloading:
+**Evaluation requires only the selected restoration checkpoint and DINOv2.** The CLIP, VGG16, first-stage, and proxy assets are used for training. The full filenames, upstream download sources, and optional assets are listed in [weight/README.md](src/weight/README.md). Check the files required for your workflow after downloading:
 
 ```bash
 python scripts/check_perceiveIR_assets.py --profile inference3
